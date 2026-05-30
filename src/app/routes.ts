@@ -7,6 +7,7 @@ import { Leadership } from "./pages/Leadership";
 import { Research } from "./pages/Research";
 import { Resume } from "./pages/Resume";
 import { Contact } from "./pages/Contact";
+import { CaseStudyFMCG } from "./pages/CaseStudyFMCG";
 
 export const router = createBrowserRouter([
   {
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
       { path: "research", Component: Research },
       { path: "resume", Component: Resume },
       { path: "contact", Component: Contact },
+      { path: "portfolio/fmcg-dry-fruits", Component: CaseStudyFMCG },
     ],
   },
 ]);

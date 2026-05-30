@@ -15,6 +15,7 @@ const PROJECTS = [
     strategy: "Craft editorial aesthetics, muted earth palette, and transparent windows.",
     results: "41% uplift in premium shelf placement, 29% price premium achieved.",
     tags: ["FMCG", "Packaging Architecture", "Retail"],
+    thumbnail: "/images/fmcg-dry-fruits/01.png",
   },
   {
     id: 2,
@@ -201,7 +202,7 @@ export function Portfolio() {
                   }}
                   whileHover={{ borderColor: "#F97316" }}
                 >
-                  {/* Visual placeholder */}
+                  {/* Visual thumbnail */}
                   <div
                     style={{
                       height: 220,
@@ -214,10 +215,22 @@ export function Portfolio() {
                       overflow: "hidden",
                     }}
                   >
-                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, #111111 0%, #0A0A0A 100%)" }} />
-                    <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "4rem", fontWeight: 700, color: "rgba(249,115,22,0.06)", letterSpacing: "-0.05em", position: "relative" }}>
-                      {proj.category.substring(0, 2).toUpperCase()}
-                    </span>
+                    {(proj as any).thumbnail ? (
+                      <img
+                        src={(proj as any).thumbnail}
+                        alt={proj.title}
+                        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.5s ease" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
+                        onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                      />
+                    ) : (
+                      <>
+                        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, #111111 0%, #0A0A0A 100%)" }} />
+                        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "4rem", fontWeight: 700, color: "rgba(249,115,22,0.06)", letterSpacing: "-0.05em", position: "relative" }}>
+                          {proj.category.substring(0, 2).toUpperCase()}
+                        </span>
+                      </>
+                    )}
                     <div style={{ position: "absolute", top: "1rem", right: "1rem", backgroundColor: "#F97316", color: "#FFFFFF", fontFamily: "'Inter', sans-serif", fontSize: "0.625rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", padding: "0.25rem 0.625rem" }}>
                       {proj.category}
                     </div>
@@ -264,7 +277,7 @@ export function Portfolio() {
                           </span>
                         ))}
                       </div>
-                      <Link to="#" style={{ display: "flex", alignItems: "center", gap: "0.375rem", color: "#FFFFFF", fontFamily: "'Inter', sans-serif", fontSize: "0.8125rem", fontWeight: 600, textDecoration: "none", letterSpacing: "0.05em", textTransform: "uppercase", flexShrink: 0, paddingLeft: "1rem" }}>
+                      <Link to={proj.id === 1 ? "/portfolio/fmcg-dry-fruits" : "#"} style={{ display: "flex", alignItems: "center", gap: "0.375rem", color: "#FFFFFF", fontFamily: "'Inter', sans-serif", fontSize: "0.8125rem", fontWeight: 600, textDecoration: "none", letterSpacing: "0.05em", textTransform: "uppercase", flexShrink: 0, paddingLeft: "1rem" }}>
                         Case Study <ArrowRight size={12} />
                       </Link>
                     </div>
